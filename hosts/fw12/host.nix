@@ -31,7 +31,7 @@
     HandlePowerKey=ignore
   '';
 
-  time.timeZone = "UTC";
+  time.timeZone = "America/Los_Angeles";
   networking.hostName = "fw12";
   networking.networkmanager.enable = true;
 
@@ -327,6 +327,7 @@
     xwayland-satellite
 
     guvcview
+    simplescreenrecorder
 
     # part of virtualization
     kubectl
