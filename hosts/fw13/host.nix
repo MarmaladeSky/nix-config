@@ -564,9 +564,9 @@ in
     discord
     k9s
     kubernetes-helm
-    jetbrains.idea
-    jetbrains.webstorm
-    jetbrains.phpstorm
+    intellij-idea
+    webstorm
+    phpstorm
     postman
     direnv
     code-cursor

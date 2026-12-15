@@ -167,11 +167,11 @@
 
     # Development
     (dbeaver-bin.override { openjdk21 = jdk25; }) # dbeaver 26.3 needs jdk25, nixpkgs pins jdk21
-    jetbrains.datagrip
-    jetbrains.goland
-    jetbrains.idea
-    jetbrains.pycharm
-    jetbrains.rust-rover
+    datagrip
+    goland
+    intellij-idea
+    pycharm
+    rust-rover
     vscodium
     visualvm
     pi-coding-agent
@@ -192,5 +192,6 @@
     telegram-desktop
     slack
     zoom-us
+    fluxer-bin
   ];
 }
