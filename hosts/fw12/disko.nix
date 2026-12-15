@@ -1,9 +1,9 @@
 {
   disko.devices = {
     disk = {
-      nvme0n1 = {
+      main = {
         type = "disk";
-        device = "/dev/sda";
+        device = "/dev/disk/by-id/nvme-WD_BLACK_SN770M_2TB_25356P800289";
         content = {
           type = "gpt";
           partitions = {
