@@ -157,6 +157,7 @@
     pinentry-gnome3
 
     # Media
+    (ffmpeg.override { withXcb = true; })
     mpv
     vlc
 

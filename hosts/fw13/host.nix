@@ -640,9 +640,6 @@ in
 
     # Canon as webcam
     gphoto2
-    (ffmpeg.override {
-      withXcb = true;
-    })
     mediainfo
 
     # Wine related
