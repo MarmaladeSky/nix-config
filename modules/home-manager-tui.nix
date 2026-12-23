@@ -37,7 +37,10 @@
         ruff
         gotools # goimports
         gofumpt
-        (mdformat.withPlugins (ps: [ ps.mdformat-front-matters ]))
+        (mdformat.withPlugins (ps: [
+          ps.mdformat-front-matters
+          ps.mdformat-gfm
+        ]))
 
         # LaTeX toolchain
         texliveMedium
