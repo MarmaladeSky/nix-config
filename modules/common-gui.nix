@@ -167,7 +167,7 @@
     xclip
 
     # Development
-    (dbeaver-bin.override { openjdk21 = jdk25; }) # dbeaver 26.3 needs jdk25, nixpkgs pins jdk21
+    dbeaver-bin # dbeaver 26.3 needs jdk25, nixpkgs pins jdk21
     datagrip
     goland
     intellij-idea

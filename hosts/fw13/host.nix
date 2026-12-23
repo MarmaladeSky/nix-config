@@ -143,7 +143,6 @@ in
       swtpm.enable = true;
     };
   };
-  systemd.services.virt-secret-init-encryption.enable = false;
 
   # IOS (usbmuxd itself is enabled by common-tui; fw13 just pins usbmuxd2)
   services.usbmuxd.package = pkgs.usbmuxd2;
