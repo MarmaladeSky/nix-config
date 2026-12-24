@@ -256,7 +256,7 @@
           -- filetypes with neither are saved untouched
           require('conform').setup({
             formatters = {
-              mdformat = { prepend_args = { '--wrap', '80' } },
+              mdformat = { prepend_args = { '--wrap', '80', '--number' } },
             },
             formatters_by_ft = {
               haskell = { 'ormolu' },
