@@ -574,7 +574,7 @@ in
     rlwrap
     bundletool
     unrar
-    xarchiver
+    (xarchiver.override { unar = unrar; }) # unar 1.10.8 needs gnustep-base 1.29.0, which fails to build with clang 23.1.7
     clipmenu
     postgresql
     gradle
