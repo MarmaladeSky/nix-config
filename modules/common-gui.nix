@@ -151,6 +151,7 @@
     thunar
     tumbler
     libreoffice
+    qownnotes
 
     # Secrets
     (callPackage ../pkgs/revelation { })
