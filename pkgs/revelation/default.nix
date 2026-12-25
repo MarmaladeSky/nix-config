@@ -24,7 +24,7 @@ python313Packages.buildPythonApplication rec {
     hash = "sha256-J3H0qm/zh0WaJ90oIYbbVh/+d5u0ye5nAJw3LUfJkR4=";
   };
 
-  format = "other";
+  pyproject = false;
 
   nativeBuildInputs = [
     desktop-file-utils
