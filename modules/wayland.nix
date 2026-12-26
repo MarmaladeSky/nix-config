@@ -10,10 +10,21 @@
 
   environment.systemPackages = with pkgs; [
     rofi
-    noctalia-shell.packages.${pkgs.stdenv.hostPlatform.system}.default
     xwayland-satellite
     wl-clipboard
   ];
+
+  home-manager.users.user = {
+    imports = [ noctalia-shell.homeModules.default ];
+
+    programs.noctalia = {
+      enable = true;
+      settings.bar.default = {
+        smart_auto_hide = true;
+        reserve_space = false;
+      };
+    };
+  };
 
   home-manager.users.user.home.file.".config/niri/config.kdl".text = ''
     spawn-at-startup "noctalia"
@@ -122,29 +133,28 @@
   };
 
   environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json" =
-    lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers)
-      {
-        text = builtins.toJSON {
-          rules = [
-            {
-              pattern = {
-                feature = "procname";
-                matches = "niri";
-              };
-              profile = "Limit Free Buffer Pool On Wayland Compositors";
-            }
-          ];
-          profiles = [
-            {
-              name = "Limit Free Buffer Pool On Wayland Compositors";
-              settings = [
-                {
-                  key = "GLVidHeapReuseRatio";
-                  value = 0;
-                }
-              ];
-            }
-          ];
-        };
+    lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers) {
+      text = builtins.toJSON {
+        rules = [
+          {
+            pattern = {
+              feature = "procname";
+              matches = "niri";
+            };
+            profile = "Limit Free Buffer Pool On Wayland Compositors";
+          }
+        ];
+        profiles = [
+          {
+            name = "Limit Free Buffer Pool On Wayland Compositors";
+            settings = [
+              {
+                key = "GLVidHeapReuseRatio";
+                value = 0;
+              }
+            ];
+          }
+        ];
       };
+    };
 }
