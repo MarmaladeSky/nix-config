@@ -19,9 +19,12 @@
 
     programs.noctalia = {
       enable = true;
-      settings.bar.default = {
-        smart_auto_hide = true;
-        reserve_space = false;
+      settings = {
+        bar.default = {
+          smart_auto_hide = true;
+          reserve_space = false;
+        };
+        wallpaper.default.path = "~/.config/awesome/themes/default/background.png";
       };
     };
   };
