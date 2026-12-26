@@ -87,7 +87,7 @@
     # Haskell
     stack
     # Python
-    python3
+    (removeAttrs python3 [ "doc" ]) # python3 3.14.11 docs fail to build with sphinx 9.2.0
     uv
     # Java
     jdk17
