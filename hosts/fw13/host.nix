@@ -322,6 +322,13 @@ in
 
   };
 
+  home-manager.users.user.home.file.".config/niri/config.kdl".text =
+    lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers) ''
+      debug {
+          render-drm-device "/dev/dri/by-path/pci-0000:81:00.0-render"
+      }
+    '';
+
   specialisation."nvidia-egpu-disconnected".configuration = {
     boot.blacklistedKernelModules = lib.mkForce [
       "nouveau"

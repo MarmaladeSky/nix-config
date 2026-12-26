@@ -36,7 +36,12 @@
     }:
     let
       desktopArgs = hostname: {
-        inherit disko home-manager hostname;
+        inherit
+          disko
+          home-manager
+          hostname
+          noctalia-shell
+          ;
         elkfarm = elkfarm.packages.x86_64-linux.default;
         hadaka-agent = hadaka-agent.packages.x86_64-linux.default;
       };
@@ -46,6 +51,7 @@
         ./modules/common-gui.nix
         ./modules/home-manager-tui.nix
         ./modules/home-manager-gui.nix
+        ./modules/wayland.nix
       ];
     in
     {
@@ -53,7 +59,7 @@
         fw12 = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = desktopArgs "fw12" // {
-            inherit noctalia-shell nix-apple-dev;
+            inherit nix-apple-dev;
           };
           modules = desktopModules ++ [
             nixos-hardware.nixosModules.framework-12-13th-gen-intel

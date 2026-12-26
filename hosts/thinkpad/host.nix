@@ -128,31 +128,18 @@
       };
     };
 
-    gnome = {
-      core-apps.enable = false;
-      core-developer-tools.enable = false;
-      games.enable = false;
-      gcr-ssh-agent.enable = false;
-    };
-
     xserver = {
       enable = true;
       dpi = 166;
-      displayManager = {
-        lightdm.enable = false;
-      };
+      displayManager.lightdm.enable = true;
       windowManager.awesome.enable = true;
       xkb.layout = "us,ru";
       xkb.variant = ",";
       xkb.options = "grp:caps_toggle";
     };
-    displayManager.gdm.enable = true;
-    desktopManager.gnome.enable = true;
+    displayManager.defaultSession = "none+awesome";
+    gvfs.enable = true;
   };
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    gnome-user-docs
-  ];
 
   virtualisation.docker = {
     enable = true;
@@ -177,8 +164,6 @@
 
   environment.systemPackages = with pkgs; [
     # Window Management
-    gnomeExtensions.appindicator
-    gnome-tweaks
     nautilus # implicitly required by vscodium to open file dialogs
 
     # part of virtualization
