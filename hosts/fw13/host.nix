@@ -492,6 +492,7 @@ in
           wrapProgram $out/bin/brave \
             --add-flags "--use-angle=vulkan" \
             --add-flags "--enable-features=Vulkan" \
+            --add-flags "\''${WAYLAND_DISPLAY:+--ozone-platform=x11}" \
             --set-default VK_ICD_FILENAMES "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json:/run/opengl-driver/share/vulkan/icd.d/intel_icd.x86_64.json"
 
           # Desktop entries point at the inner binary (no env wrapper); redirect them.
@@ -511,6 +512,7 @@ in
           wrapProgram $out/bin/brave-origin \
             --add-flags "--use-angle=vulkan" \
             --add-flags "--enable-features=Vulkan" \
+            --add-flags "\''${WAYLAND_DISPLAY:+--ozone-platform=x11}" \
             --set-default VK_ICD_FILENAMES "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json:/run/opengl-driver/share/vulkan/icd.d/intel_icd.x86_64.json"
 
           # Desktop entries point at the inner binary (no env wrapper); redirect them.
