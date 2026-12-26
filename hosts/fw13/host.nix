@@ -581,7 +581,6 @@ in
     pv
     powertop
     yt-dlp
-    prusa-slicer
     blender
     nil
     fw-ectool

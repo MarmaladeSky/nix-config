@@ -345,7 +345,6 @@
     clang
 
     # 3d printing
-    prusa-slicer
     # freecad dependency build failure
   ];
 }

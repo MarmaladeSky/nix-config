@@ -190,6 +190,9 @@
     opencode
     flyway
 
+    # 3D printing
+    (prusa-slicer.override { clangStdenv = llvmPackages_21.stdenv; }) # prusa-slicer 2.9.8 fails to build with clang 23.1.7
+
     # Communication
     telegram-desktop
     slack
