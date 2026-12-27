@@ -4,6 +4,7 @@
   home-manager,
   elkfarm,
   hadaka-agent,
+  pixyank,
   ...
 }:
 {
@@ -35,6 +36,7 @@
       # utils
       elkfarm
       hadaka-agent
+      pixyank
       sops
       # the capture overlay must bypass the window manager, awesomewm places it
       # under the wibar otherwise

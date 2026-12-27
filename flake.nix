@@ -17,6 +17,8 @@
     hadaka-agent.url = "github:MarmaladeSky/hadaka-agent";
     hadaka-agent.inputs.nixpkgs.follows = "nixpkgs";
     nix-apple-dev.url = "github:m9tdev/nix-apple-dev";
+    pixyank.url = "git+ssh://git@github.com/MarmaladeSky/pixyank";
+    pixyank.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -32,6 +34,7 @@
       elkfarm,
       hadaka-agent,
       nix-apple-dev,
+      pixyank,
       ...
     }:
     let
@@ -44,6 +47,7 @@
           ;
         elkfarm = elkfarm.packages.x86_64-linux.default;
         hadaka-agent = hadaka-agent.packages.x86_64-linux.default;
+        pixyank = pixyank.packages.x86_64-linux.default;
       };
       desktopModules = [
         sops-nix.nixosModules.sops

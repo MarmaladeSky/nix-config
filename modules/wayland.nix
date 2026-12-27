@@ -149,6 +149,7 @@
         XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
 
         Alt+Shift+F4 { spawn "flameshot" "gui"; }
+        Alt+Shift+F5 hotkey-overlay-title="Capture Text" { spawn "pixyank"; }
         Print        { screenshot; }
         Ctrl+Print   { screenshot-screen; }
         Alt+Print    { screenshot-window; }
