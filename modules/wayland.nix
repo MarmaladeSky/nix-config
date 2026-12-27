@@ -27,6 +27,11 @@
         wallpaper.default.path = "~/.config/awesome/themes/default/background.png";
       };
     };
+
+    programs.foot = {
+      enable = true;
+      settings.main.shell = "fish";
+    };
   };
 
   home-manager.users.user.home.file.".config/niri/config.kdl".text = ''
@@ -82,7 +87,7 @@
         Mod+Shift+Q { quit; }
         Mod+L repeat=false hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock && sleep 1 && niri msg action power-off-monitors"; }
 
-        Mod+Return hotkey-overlay-title="Terminal" { spawn "sakura"; }
+        Mod+Return hotkey-overlay-title="Terminal" { spawn "foot"; }
         Mod+P hotkey-overlay-title="Applications" { spawn "rofi" "-show" "drun"; }
         Mod+R hotkey-overlay-title="Run Command" { spawn "rofi" "-show" "run"; }
 
