@@ -26,6 +26,25 @@
   # since it's an ISA-bus chip with no PnP ID for udev to match against.
   boot.kernelModules = [ "nct6775" ];
 
+  fileSystems = {
+    "/mnt/data1" = {
+      device = "/dev/disk/by-uuid/e8ba69ce-c5d7-4f7a-baac-70f40153d3b7";
+      fsType = "btrfs";
+      options = [
+        "noatime"
+        "nofail"
+      ];
+    };
+    "/mnt/data2" = {
+      device = "/dev/disk/by-uuid/50321720-7ce5-4ef4-871d-4b635cefee4b";
+      fsType = "ext4";
+      options = [
+        "noatime"
+        "nofail"
+      ];
+    };
+  };
+
   time.timeZone = "UTC";
   networking.hostName = "huananzhi";
 
