@@ -299,5 +299,6 @@
     (llama-cpp.override {
       cudaSupport = true;
     })
+    blender
   ];
 }
