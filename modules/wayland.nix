@@ -36,11 +36,10 @@
 
   home-manager.users.user.home.file.".config/niri/config.kdl".text = ''
     spawn-at-startup "noctalia"
-    spawn-at-startup "xwayland-satellite" ":69"
     spawn-at-startup "blueman-applet"
 
-    environment {
-        DISPLAY ":69"
+    output "Dell Inc. DELL U3219Q JGJQWP2" {
+        scale 2
     }
 
     prefer-no-csd
@@ -160,10 +159,6 @@
         Alt+Print    { screenshot-window; }
     }
   '';
-
-  systemd.user.services.picom = lib.mkIf config.services.picom.enable {
-    unitConfig.ConditionEnvironment = "!WAYLAND_DISPLAY";
-  };
 
   environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json" =
     lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers) {

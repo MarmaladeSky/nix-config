@@ -54,6 +54,18 @@
       submodules = true;
     };
 
+    # Awesome's rc.lua starts Picom with this file. Disable the package's XDG autostart.
+    xdg.configFile."picom/picom.conf".text = ''
+      backend = "xrender";
+      vsync = false;
+    '';
+    xdg.configFile."autostart/picom.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=picom
+      Hidden=true
+    '';
+
     # required by awesomewm
     home.file.".config/flameshot/flameshot.ini" = {
       force = true;

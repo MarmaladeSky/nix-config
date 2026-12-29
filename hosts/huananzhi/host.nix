@@ -159,7 +159,11 @@
 
     xserver = {
       enable = true;
-      displayManager.lightdm.enable = true;
+      displayManager.lightdm = {
+        enable = true;
+        # Leave VTs 1–6 to logind's automatic console logins.
+        extraConfig = "minimum-vt = 7";
+      };
       windowManager.awesome.enable = true;
       xkb.layout = "us,ru";
       xkb.variant = ",";
@@ -167,7 +171,6 @@
       videoDrivers = [ "nvidia" ];
     };
     displayManager.defaultSession = "none+awesome";
-    picom.enable = true;
 
     pipewire = {
       enable = true;

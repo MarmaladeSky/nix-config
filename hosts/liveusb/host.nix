@@ -59,7 +59,6 @@
       xkb.options = "grp:caps_toggle";
     };
     displayManager.defaultSession = "none+awesome";
-    picom.enable = true;
 
     pipewire = {
       enable = true;
