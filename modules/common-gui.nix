@@ -130,7 +130,8 @@
   environment.systemPackages = with pkgs; [
     # Images
     gimp
-    #krita disable krita due to broken dependency at 02/25/2026
+    krita
+    mypaint
     qimgv
 
     # Web
